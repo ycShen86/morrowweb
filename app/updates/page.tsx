@@ -22,7 +22,7 @@ export default function UpdatesPage() {
       date: "November 15, 2025",
       category: "Product",
       title: "Beta Program Applications Open",
-      description: "We're thrilled to announce that applications for our exclusive beta testing program are now open. Selected participants will receive early access to M¹ Pillow and help shape the future of dream analysis technology.",
+      description: "We're thrilled to announce that applications for our exclusive beta testing program are now open. Selected participants will receive early access to Morrow Pillow and help shape the future of dream analysis technology.",
       image: "🚀",
     },
     {
@@ -63,17 +63,15 @@ export default function UpdatesPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="min-h-screen bg-background text-foreground">
       <Navigation scrolled={scrolled} />
       
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-gray-900 to-black" />
-        
         <div className="relative z-10 max-w-7xl mx-auto px-6 py-32 text-center">
           <div className="space-y-6">
             <div className="text-sm text-gray-500 uppercase tracking-widest">04 Updates</div>
-            <h1 className="text-6xl md:text-8xl font-bold tracking-tight">
+            <h1 className="text-6xl md:text-8xl font-bold tracking-tight text-white">
               Our
               <br />
               <span className="gradient-text">Journey</span>
@@ -97,14 +95,14 @@ export default function UpdatesPage() {
               >
                 {/* Timeline line */}
                 {index < updates.length - 1 && (
-                  <div className="absolute left-8 top-24 bottom-0 w-px bg-gradient-to-b from-white/20 to-transparent hidden md:block" />
+                  <div className="absolute left-8 top-24 bottom-0 w-px bg-white/10 hidden md:block" />
                 )}
                 
-                <div className="relative p-8 md:p-12 bg-white/5 backdrop-blur-sm rounded-3xl border border-white/10 hover:border-white/30 transition-all duration-500 hover:bg-white/10">
+                <div className="relative p-8 md:p-12 bg-white/5 rounded-3xl border border-white/10 hover:border-white/20 transition-all duration-500 shadow-lg backdrop-blur-sm">
                   <div className="flex flex-col md:flex-row gap-8">
                     {/* Icon */}
                     <div className="flex-shrink-0">
-                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500/20 to-blue-500/20 flex items-center justify-center text-3xl border border-white/10">
+                      <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center text-3xl border border-white/5 shadow-sm">
                         {update.image}
                       </div>
                     </div>
@@ -112,12 +110,12 @@ export default function UpdatesPage() {
                     {/* Content */}
                     <div className="flex-1 space-y-4">
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="px-3 py-1 text-xs font-medium bg-white/10 rounded-full">
+                        <span className="px-3 py-1 text-xs font-medium bg-primary/20 text-primary rounded-full border border-primary/20">
                           {update.category}
                         </span>
                         <span className="text-sm text-gray-500">{update.date}</span>
                       </div>
-                      <h3 className="text-3xl font-bold group-hover:gradient-text transition-all duration-300">
+                      <h3 className="text-3xl font-bold text-white group-hover:gradient-text transition-all duration-300">
                         {update.title}
                       </h3>
                       <p className="text-lg text-gray-400 leading-relaxed">
@@ -133,11 +131,11 @@ export default function UpdatesPage() {
       </section>
 
       {/* Newsletter */}
-      <section className="relative py-32 px-6 bg-gradient-to-b from-black to-gray-900">
+      <section className="relative py-32 px-6 bg-white/5">
         <div className="max-w-4xl mx-auto text-center">
           <div className="space-y-8">
             <div className="space-y-4">
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white">
                 Stay <span className="gradient-text">Updated</span>
               </h2>
               <p className="text-lg text-gray-400">
@@ -149,7 +147,7 @@ export default function UpdatesPage() {
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 px-6 py-4 bg-white/5 border border-white/10 rounded-full focus:outline-none focus:border-white/30 transition-colors text-white placeholder:text-gray-500"
+                className="flex-1 px-6 py-4 bg-white/5 border border-white/10 rounded-full focus:outline-none focus:border-primary transition-colors text-white placeholder:text-gray-600"
                 required
               />
               <button
@@ -168,4 +166,3 @@ export default function UpdatesPage() {
     </main>
   );
 }
-

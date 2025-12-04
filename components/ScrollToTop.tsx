@@ -39,7 +39,7 @@ const ScrollToTop: React.FC = () => {
         <button
           onClick={scrollToTop}
           onKeyDown={handleKeyDown}
-          className="fixed bottom-8 right-8 z-50 p-4 bg-white/10 backdrop-blur-lg border border-white/20 rounded-full hover:bg-white/20 transition-all duration-300 hover:scale-110 group"
+          className="fixed bottom-8 right-8 z-50 p-4 bg-zinc-900 border border-white/10 rounded-full shadow-lg hover:bg-zinc-800 transition-all duration-300 hover:scale-110 group"
           aria-label="Scroll to top"
           tabIndex={0}
         >
@@ -64,4 +64,3 @@ const ScrollToTop: React.FC = () => {
 };
 
 export default ScrollToTop;
-

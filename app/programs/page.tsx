@@ -21,9 +21,9 @@ export default function ProgramsPage() {
     {
       title: "Beta Testing Program",
       tag: "Now Open",
-      description: "Be among the first to experience M¹ Pillow. Join our exclusive beta testing program and help shape the future of dream analysis.",
+      description: "Be among the first to experience Morrow Pillow. Join our exclusive beta testing program and help shape the future of dream analysis.",
       features: [
-        "Early access to M¹ Pillow",
+        "Early access to Morrow Pillow",
         "Direct feedback channel to our team",
         "Discounted pricing for participants",
         "Priority support and updates",
@@ -57,17 +57,15 @@ export default function ProgramsPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="min-h-screen bg-background text-foreground">
       <Navigation scrolled={scrolled} />
       
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-gray-900 to-black" />
-        
         <div className="relative z-10 max-w-7xl mx-auto px-6 py-32 text-center">
           <div className="space-y-6">
             <div className="text-sm text-gray-500 uppercase tracking-widest">03 Programs</div>
-            <h1 className="text-6xl md:text-8xl font-bold tracking-tight">
+            <h1 className="text-6xl md:text-8xl font-bold tracking-tight text-white">
               Join the
               <br />
               <span className="gradient-text">Movement</span>
@@ -87,16 +85,16 @@ export default function ProgramsPage() {
             {programs.map((program, index) => (
               <div
                 key={index}
-                className="group relative p-12 bg-white/5 backdrop-blur-sm rounded-3xl border border-white/10 hover:border-white/30 transition-all duration-500 hover:bg-white/10"
+                className="group relative p-12 bg-white/5 rounded-3xl border border-white/10 hover:border-white/20 transition-all duration-500 shadow-lg backdrop-blur-sm"
               >
                 <div className="grid lg:grid-cols-3 gap-12">
                   <div className="lg:col-span-2 space-y-6">
                     <div className="flex items-center gap-4">
-                      <span className="px-4 py-1.5 text-xs font-medium bg-white/10 rounded-full">
+                      <span className="px-4 py-1.5 text-xs font-medium bg-primary/20 text-primary border border-primary/20 rounded-full">
                         {program.tag}
                       </span>
                     </div>
-                    <h2 className="text-4xl md:text-5xl font-bold group-hover:gradient-text transition-all duration-300">
+                    <h2 className="text-4xl md:text-5xl font-bold text-white group-hover:gradient-text transition-all duration-300">
                       {program.title}
                     </h2>
                     <p className="text-lg text-gray-400 leading-relaxed">
@@ -105,7 +103,7 @@ export default function ProgramsPage() {
                     <div className="space-y-3 pt-4">
                       {program.features.map((feature, idx) => (
                         <div key={idx} className="flex items-center space-x-3">
-                          <div className="w-1.5 h-1.5 bg-purple-500 rounded-full" />
+                          <div className="w-1.5 h-1.5 bg-primary rounded-full shadow-[0_0_5px_rgba(74,222,128,0.8)]" />
                           <span className="text-gray-300">{feature}</span>
                         </div>
                       ))}
@@ -121,7 +119,7 @@ export default function ProgramsPage() {
                     </button>
                   </div>
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 to-blue-500/0 group-hover:from-purple-500/5 group-hover:to-blue-500/5 rounded-3xl transition-all duration-500 -z-10" />
+                <div className="absolute inset-0 rounded-3xl -z-10" />
               </div>
             ))}
           </div>
@@ -129,11 +127,11 @@ export default function ProgramsPage() {
       </section>
 
       {/* Community Section */}
-      <section className="relative py-32 px-6 bg-gradient-to-b from-black to-gray-900">
+      <section className="relative py-32 px-6 bg-white/5">
         <div className="max-w-7xl mx-auto">
           <div className="text-center space-y-6 mb-20">
             <div className="text-sm text-gray-500 uppercase tracking-widest">Community</div>
-            <h2 className="text-5xl md:text-6xl font-bold tracking-tight">
+            <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-white">
               Built <span className="gradient-text">Together</span>
             </h2>
             <p className="text-xl text-gray-400 max-w-3xl mx-auto">
@@ -162,10 +160,10 @@ export default function ProgramsPage() {
             ].map((item, index) => (
               <div
                 key={index}
-                className="p-8 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 text-center"
+                className="p-8 bg-white/5 rounded-2xl border border-white/10 text-center shadow-lg backdrop-blur-sm hover:bg-white/10 transition-colors"
               >
                 <div className="text-5xl font-bold gradient-text mb-4">{item.stat}</div>
-                <h3 className="text-xl font-bold mb-2">{item.label}</h3>
+                <h3 className="text-xl font-bold mb-2 text-white">{item.label}</h3>
                 <p className="text-gray-400">{item.description}</p>
               </div>
             ))}
@@ -178,4 +176,3 @@ export default function ProgramsPage() {
     </main>
   );
 }
-

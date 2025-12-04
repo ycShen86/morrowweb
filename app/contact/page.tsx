@@ -38,17 +38,15 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="min-h-screen bg-background text-foreground">
       <Navigation scrolled={scrolled} />
       
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-gray-900 to-black" />
-        
         <div className="relative z-10 max-w-7xl mx-auto px-6 py-32 text-center">
           <div className="space-y-6">
             <div className="text-sm text-gray-500 uppercase tracking-widest">05 Contact</div>
-            <h1 className="text-6xl md:text-8xl font-bold tracking-tight">
+            <h1 className="text-6xl md:text-8xl font-bold tracking-tight text-white">
               Get in
               <br />
               <span className="gradient-text">Touch</span>
@@ -68,7 +66,7 @@ export default function ContactPage() {
             <div className="space-y-12">
               <div className="space-y-8">
                 <div className="space-y-4">
-                  <h2 className="text-3xl font-bold">Reach Out</h2>
+                  <h2 className="text-3xl font-bold text-white">Reach Out</h2>
                   <p className="text-lg text-gray-400 leading-relaxed">
                     Whether you're interested in our beta program, have questions about the technology, 
                     or want to explore partnership opportunities, we're here to help.
@@ -104,21 +102,21 @@ export default function ContactPage() {
                   },
                 ].map((item, index) => (
                   <div key={index} className="flex items-start space-x-4">
-                    <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 to-blue-500/20 flex items-center justify-center text-2xl border border-white/10">
+                  <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-2xl border border-white/10 shadow-sm">
                       {item.icon}
                     </div>
                     <div className="space-y-1">
-                      <h3 className="text-xl font-semibold">{item.title}</h3>
-                      <p className="text-white">{item.content}</p>
-                      <p className="text-sm text-gray-400">{item.description}</p>
+                      <h3 className="text-xl font-semibold text-white">{item.title}</h3>
+                      <p className="text-gray-200">{item.content}</p>
+                      <p className="text-sm text-gray-500">{item.description}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
               {/* Office Hours */}
-              <div className="p-8 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10">
-                <h3 className="text-xl font-bold mb-4">Response Time</h3>
+              <div className="p-8 bg-white/5 rounded-2xl border border-white/10 shadow-lg backdrop-blur-sm">
+                <h3 className="text-xl font-bold mb-4 text-white">Response Time</h3>
                 <div className="space-y-3 text-gray-400">
                   <p>We typically respond within 24-48 hours during business days.</p>
                   <div className="h-px bg-white/10 my-4" />
@@ -131,7 +129,7 @@ export default function ContactPage() {
             </div>
 
             {/* Contact Form */}
-            <div className="relative p-10 bg-white/5 backdrop-blur-sm rounded-3xl border border-white/10">
+            <div className="relative p-10 bg-white/5 rounded-3xl border border-white/10 shadow-lg backdrop-blur-sm">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
                   <label htmlFor="name" className="block text-sm font-medium text-gray-400">
@@ -144,7 +142,7 @@ export default function ContactPage() {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-white/30 transition-colors text-white"
+                    className="w-full px-4 py-3 bg-black/20 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white placeholder:text-gray-600"
                     placeholder="Your name"
                   />
                 </div>
@@ -160,7 +158,7 @@ export default function ContactPage() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-white/30 transition-colors text-white"
+                    className="w-full px-4 py-3 bg-black/20 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white placeholder:text-gray-600"
                     placeholder="your@email.com"
                   />
                 </div>
@@ -175,7 +173,7 @@ export default function ContactPage() {
                     value={formData.subject}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-white/30 transition-colors text-white"
+                    className="w-full px-4 py-3 bg-black/20 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white appearance-none"
                   >
                     <option value="">Select a topic</option>
                     <option value="beta">Beta Program</option>
@@ -198,7 +196,7 @@ export default function ContactPage() {
                     onChange={handleChange}
                     required
                     rows={6}
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-white/30 transition-colors text-white resize-none"
+                    className="w-full px-4 py-3 bg-black/20 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white resize-none placeholder:text-gray-600"
                     placeholder="Tell us more about your inquiry..."
                   />
                 </div>
@@ -220,4 +218,3 @@ export default function ContactPage() {
     </main>
   );
 }
-

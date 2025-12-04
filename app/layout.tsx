@@ -15,11 +15,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} antialiased`}>
+    <html lang="en" className="scroll-smooth dark">
+      <body className={`${inter.variable} antialiased min-h-screen bg-background text-foreground`}>
+        <div className="grain-overlay"></div>
         {children}
       </body>
     </html>
   );
 }
-

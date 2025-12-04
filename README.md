@@ -48,7 +48,7 @@ Morrow/
 │   ├── page.tsx             # Homepage
 │   ├── globals.css          # Global styles
 │   ├── product/
-│   │   └── page.tsx         # M¹ Pillow product page
+│   │   └── page.tsx         # Morrow Pillow product page
 │   ├── technology/
 │   │   └── page.tsx         # Technology & science page
 │   ├── programs/
@@ -70,7 +70,7 @@ Morrow/
 ## 📄 Pages
 
 1. **Home (`/`)**: Overview with mission, product preview, and key features
-2. **Product (`/product`)**: Detailed M¹ Pillow information, features, and specifications
+2. **Product (`/product`)**: Detailed Morrow Pillow information, features, and specifications
 3. **Technology (`/technology`)**: Deep dive into the science and AI behind dream recording
 4. **Programs (`/programs`)**: Beta testing, research partnerships, and developer programs
 5. **Updates (`/updates`)**: Timeline of company progress and news

@@ -4,12 +4,10 @@ import { useState, useEffect } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import Image from "next/image";
 
 export default function ProductPage() {
   const [scrolled, setScrolled] = useState(false);
-  const featuresSection = useScrollAnimation({ threshold: 0.2 });
-  const specsSection = useScrollAnimation({ threshold: 0.2 });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,184 +19,104 @@ export default function ProductPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="min-h-screen bg-background text-foreground font-sans">
       <Navigation scrolled={scrolled} />
-      
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-gray-900 to-black" />
-        
-        <div className="relative z-10 max-w-7xl mx-auto px-6 py-32">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Product Visual */}
-            <div className="relative order-2 lg:order-1">
-              <div className="aspect-square bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-3xl flex items-center justify-center backdrop-blur-sm border border-white/10 float-gentle">
-                <div className="text-center space-y-4">
-                  <div className="text-9xl">🌙</div>
-                </div>
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/30 to-blue-500/30 rounded-3xl blur-3xl -z-10" />
+
+      {/* Hero / Product Title */}
+      <section className="pt-32 pb-16 px-6 text-center">
+        <h1 className="text-6xl md:text-8xl font-light tracking-tighter mb-4 text-white">The Morrow One</h1>
+        <p className="text-xl text-gray-400 font-light">Soft-touch hardware. Hard-hitting data.</p>
+      </section>
+
+      {/* Product Visual & Specs */}
+      <section className="pb-32 px-6">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-start">
+          {/* Image Placeholder */}
+          <div className="bg-white/5 aspect-[4/5] rounded-3xl border border-white/10 flex items-center justify-center relative overflow-hidden">
+             <Image 
+               src="/morrow-product-pic.png" 
+               alt="Morrow Pillow" 
+               fill 
+               className="object-cover opacity-90 hover:opacity-100 transition-opacity duration-500"
+             />
+          </div>
+
+          {/* Details */}
+          <div className="space-y-16 pt-8">
+            
+            {/* Material Breakdown */}
+            <div className="space-y-8">
+              <h2 className="text-2xl font-medium text-white">Material Breakdown</h2>
+              <ul className="space-y-6">
+                <li className="flex justify-between border-b border-white/10 pb-4">
+                  <span className="text-gray-500">Cover</span>
+                  <span className="font-medium text-gray-300">Tencel™ cooling fabric (White)</span>
+                </li>
+                <li className="flex justify-between border-b border-white/10 pb-4">
+                  <span className="text-gray-500">Core</span>
+                  <span className="font-medium text-gray-300">Aerospace-grade memory foam</span>
+                </li>
+                 <li className="flex justify-between border-b border-white/10 pb-4">
+                  <span className="text-gray-500">Tech</span>
+                  <span className="font-medium text-gray-300">Embedded <i className="text-primary not-italic">Cortex</i> sensor layer</span>
+                </li>
+              </ul>
             </div>
 
-            {/* Product Info */}
-            <div className="space-y-8 order-1 lg:order-2">
-              <div className="space-y-4">
-                <div className="text-sm text-gray-500 uppercase tracking-widest">01 Product</div>
-                <h1 className="text-6xl md:text-7xl font-bold tracking-tight">
-                  M¹ Pillow
-                </h1>
-                <p className="text-2xl text-gray-400">
-                  Your gateway to inner understanding
-                </p>
-              </div>
-
-              <div className="h-px bg-white/10" />
-
-              <div className="space-y-6">
-                <p className="text-lg text-gray-400 leading-relaxed">
-                  The M¹ Pillow is the world's first AI-enabled sleep device designed to capture and 
-                  analyze your dreams. Through advanced neural sensing technology and psychoanalytic AI, 
-                  we transform your nightly rest into a journey of self-discovery.
-                </p>
-
-                <div className="grid grid-cols-2 gap-6 py-8">
-                  <div className="space-y-2">
-                    <div className="text-3xl font-bold">∞</div>
-                    <div className="text-sm text-gray-400">Dream Sessions</div>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="text-3xl font-bold">95%</div>
-                    <div className="text-sm text-gray-400">Accuracy Rate</div>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="text-3xl font-bold">AI</div>
-                    <div className="text-sm text-gray-400">Powered Analysis</div>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="text-3xl font-bold">24/7</div>
-                    <div className="text-sm text-gray-400">Monitoring</div>
-                  </div>
-                </div>
-
-                <button
-                  className="px-8 py-4 bg-white text-black font-medium rounded-full magnetic-button"
-                  tabIndex={0}
-                  aria-label="Pre-order M¹ Pillow"
-                >
-                  Pre-Order Now
-                </button>
-              </div>
+            {/* The Pairing */}
+            <div className="bg-white/5 p-8 rounded-2xl space-y-4 border border-white/10 backdrop-blur-sm">
+              <h3 className="text-xl font-medium text-white">Works exclusively with the Morrow App</h3>
+              <p className="text-gray-400 font-light text-sm">
+                Seamless pairing via Bluetooth 5.0. Your data syncs automatically every morning.
+              </p>
             </div>
+
+            {/* Pricing & CTA */}
+            <div className="space-y-6">
+              <div className="flex items-baseline gap-4">
+                <span className="text-5xl font-light text-white">$399</span>
+                <span className="text-gray-500 font-light">USD</span>
+              </div>
+
+              {/* Student Discount */}
+              <div className="bg-white/5 px-4 py-3 rounded-xl border border-white/10 flex items-start gap-3">
+                <div className="mt-1 text-primary">
+                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M12 12v9"/></svg>
+                </div>
+                <div className="text-sm">
+                  <span className="font-medium text-white block">Student Discount Available</span>
+                  <span className="text-gray-400">Save 15% with a <a href="#" className="underline decoration-gray-600 hover:decoration-white transition-all text-gray-300">valid student ID</a>.</span>
+                </div>
+              </div>
+
+              <p className="text-sm text-gray-500">Includes: The Pillow + Hub + 1 Year Morrow+ Membership.</p>
+              <button className="w-full py-4 bg-white text-black font-medium rounded-full hover:bg-gray-200 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+                Add to Cart
+              </button>
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section ref={featuresSection.elementRef} className="relative py-32 px-6 bg-gradient-to-b from-black to-gray-900">
-        <div className="max-w-7xl mx-auto">
-          <div className={`text-center space-y-6 mb-20 scroll-fade-in ${featuresSection.isVisible ? 'is-visible' : ''}`}>
-            <div className="text-sm text-gray-500 uppercase tracking-widest">Features</div>
-            <h2 className="text-5xl md:text-6xl font-bold tracking-tight">
-              <span className="gradient-text">Advanced Technology</span>
-            </h2>
+      {/* The Stickiness Feature */}
+      <section className="py-32 px-6 bg-white/5 border-y border-white/10">
+        <div className="max-w-5xl mx-auto text-center space-y-12">
+          <div className="space-y-4">
+             <h2 className="text-4xl md:text-6xl font-light tracking-tight text-white">Start your streak.</h2>
+             <p className="text-xl text-gray-400 font-light max-w-2xl mx-auto">
+               The Morrow App gamifies your self-discovery. Build your "Lucidity Streak" by reviewing your dream logs every morning.
+             </p>
           </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Neural Sensing",
-                description: "Advanced sensors detect brain wave patterns and physiological signals during sleep cycles.",
-                icon: "🧠",
-              },
-              {
-                title: "Dream Capture",
-                description: "Proprietary AI algorithms reconstruct dream narratives from neural activity in real-time.",
-                icon: "✨",
-              },
-              {
-                title: "AI Analysis",
-                description: "Deep learning models trained on psychological frameworks analyze dream content.",
-                icon: "🔬",
-              },
-              {
-                title: "Identity Reports",
-                description: "Comprehensive reports revealing patterns and insights about your subconscious.",
-                icon: "📊",
-              },
-              {
-                title: "Privacy First",
-                description: "All data is encrypted and stored locally. You own your dreams and insights.",
-                icon: "🔒",
-              },
-              {
-                title: "Cloud Sync",
-                description: "Optional cloud backup keeps your dream journal accessible across devices.",
-                icon: "☁️",
-              },
-            ].map((feature, index) => (
-              <div
-                key={index}
-                className={`p-8 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 card-hover scroll-fade-in ${featuresSection.isVisible ? 'is-visible' : ''}`}
-                style={{ transitionDelay: `${index * 0.1}s` }}
-              >
-                <div className="text-4xl mb-4">{feature.icon}</div>
-                <h3 className="text-2xl font-bold mb-3">{feature.title}</h3>
-                <p className="text-gray-400 leading-relaxed">{feature.description}</p>
+          
+          {/* Streak Visual */}
+           <div className="relative max-w-sm mx-auto aspect-square bg-black/40 rounded-[3rem] border border-white/10 shadow-2xl flex items-center justify-center overflow-hidden backdrop-blur-md">
+              <div className="text-center space-y-2">
+                 <div className="text-6xl font-bold text-white">7</div>
+                 <div className="text-sm uppercase tracking-widest text-gray-500">Day Streak</div>
+                 <div className="w-32 h-32 rounded-full border-4 border-primary border-t-transparent mx-auto mt-4 transform rotate-45 shadow-[0_0_15px_rgba(74,222,128,0.3)]"></div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Specifications */}
-      <section ref={specsSection.elementRef} className="relative py-32 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className={`text-center space-y-6 mb-20 scroll-fade-in ${specsSection.isVisible ? 'is-visible' : ''}`}>
-            <div className="text-sm text-gray-500 uppercase tracking-widest">Specifications</div>
-            <h2 className="text-5xl md:text-6xl font-bold tracking-tight">
-              Technical <span className="gradient-text">Details</span>
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
-            <div className="space-y-6">
-              <h3 className="text-2xl font-bold mb-6">Hardware</h3>
-              <div className="space-y-4">
-                {[
-                  { label: "Dimensions", value: "50 × 70 cm" },
-                  { label: "Weight", value: "1.2 kg" },
-                  { label: "Material", value: "Memory foam with neural fabric" },
-                  { label: "Sensors", value: "64-channel EEG array" },
-                  { label: "Battery Life", value: "30 days per charge" },
-                  { label: "Connectivity", value: "Bluetooth 5.0, Wi-Fi 6" },
-                ].map((spec, index) => (
-                  <div key={index} className="flex justify-between items-center py-3 border-b border-white/10">
-                    <span className="text-gray-400">{spec.label}</span>
-                    <span className="font-medium">{spec.value}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              <h3 className="text-2xl font-bold mb-6">Software</h3>
-              <div className="space-y-4">
-                {[
-                  { label: "AI Model", value: "Neural-GPT v4.5" },
-                  { label: "Analysis Time", value: "Real-time" },
-                  { label: "Languages", value: "12 supported" },
-                  { label: "App Platform", value: "iOS, Android, Web" },
-                  { label: "Updates", value: "Over-the-air (OTA)" },
-                  { label: "Warranty", value: "2 years" },
-                ].map((spec, index) => (
-                  <div key={index} className="flex justify-between items-center py-3 border-b border-white/10">
-                    <span className="text-gray-400">{spec.label}</span>
-                    <span className="font-medium">{spec.value}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+           </div>
         </div>
       </section>
 
@@ -207,4 +125,3 @@ export default function ProductPage() {
     </main>
   );
 }
-
